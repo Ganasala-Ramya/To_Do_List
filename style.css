@@ -1,0 +1,494 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #8b64a2, #4ba4b8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main Container */
+.app-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 550px; /* Increased width for better task visibility */
+  min-height: vh; /* Minimum height to ensure consistent appearance */
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  color: #000000;
+  margin-bottom: 20px;
+  font-weight: 800;
+  font-size: 2.5em;
+  letter-spacing: 1px;
+  padding-bottom: 5px;
+}
+
+/* Task Input */
+.task-input {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 8px;
+}
+
+.task-input textarea {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid rgba(33, 147, 176, 0.2);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  resize: none;
+  min-height: 45px;
+  max-height: 150px;
+  overflow-y: auto;
+  line-height: 1.5;
+  font-family: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(33, 147, 176, 0.4) rgba(131, 200, 217, 0.1);
+}
+
+/* Custom scrollbar for Webkit browsers (Chrome, Safari, etc.) */
+.task-input textarea::-webkit-scrollbar {
+  width: 5px;
+}
+
+.task-input textarea::-webkit-scrollbar-track {
+  background: rgba(33, 147, 176, 0.1);
+  border-radius: 6px;
+  margin: 4px;
+}
+
+.task-input textarea::-webkit-scrollbar-thumb {
+  background: rgba(33, 147, 176, 0.4);
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.task-input textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(33, 147, 176, 0.6);
+}
+
+.task-input textarea:focus {
+  border-color: #3498db;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+}
+
+.task-input button {
+  padding: 12px 24px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.task-input button:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.3);
+}
+
+.task-input button:active {
+  transform: translateY(0);
+}
+
+/* Task List */
+ul {
+  list-style: none;
+  max-height: 60vh; /* Increased height to 60% of viewport height */
+  overflow-y: auto;
+  padding-right: 8px;
+  margin: 0 -8px;
+  scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+ul::-webkit-scrollbar {
+  width: 10px; /* Slightly wider scrollbar */
+}
+
+ul::-webkit-scrollbar-track {
+  background: rgba(33, 147, 176, 0.1);
+  border-radius: 10px;
+  margin: 5px 0; /* Add some space around the scrollbar */
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: rgba(33, 147, 176, 0.4);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.5); /* Add border for better visibility */
+}
+
+ul::-webkit-scrollbar-thumb:hover {
+  background: rgba(33, 147, 176, 0.6);
+}
+
+li {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(33, 147, 176, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  min-height: 50px;
+  flex-wrap: nowrap; /* Prevent wrapping to next line */
+  gap: 10px; /* Space between task content and buttons */
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(33, 147, 176, 0.1);
+}
+
+/* Task Item Layout */
+li .task-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0; /* Allow content to shrink */
+}
+
+li .task-text {
+  flex: 1;
+  text-align: left;
+  margin: 0 10px;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  overflow: hidden; /* Hide overflow */
+  text-overflow: ellipsis; /* Show ... for overflow */
+}
+
+/* Task Buttons */
+li .button-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0; /* Prevent buttons from shrinking */
+  margin-left: 10px; /* Space between text and buttons */
+}
+
+li button {
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  color: #4CAF50;
+}
+
+.edit-btn:hover {
+  background-color: rgba(76, 175, 80, 0.1);
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  color: #ff5252;
+}
+
+.delete-btn:hover {
+  background-color: rgba(255, 82, 82, 0.1);
+  transform: scale(1.1);
+}
+
+li button:active {
+  transform: translateY(0);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.clear-btn, .delete-selected-btn {
+  background: #888;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.delete-selected-btn {
+  background: linear-gradient(135deg, #2c3e50, #1a252f);
+}
+
+.delete-selected-btn:hover {
+  background: linear-gradient(135deg, #1a252f, #000000);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.clear-btn {
+  background: linear-gradient(135deg, #ff4b4b, #ff3333);
+}
+
+.clear-btn:hover {
+  background: linear-gradient(135deg, #ff3333, #ff1a1a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 75, 75, 0.3);
+}
+
+.clear-btn:active, .delete-selected-btn:active {
+  transform: translateY(0);
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal h2 {
+  color: #000000;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+}
+
+#editTaskInput {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+}
+
+#editTaskInput:focus {
+  border-color: #4CAF50;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#saveEditBtn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#saveEditBtn:hover {
+  background-color: #45a049;
+}
+
+#cancelEditBtn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+#cancelEditBtn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+    height: auto;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #8b64a2, #4ba4b8);
+  }
+
+  .app-container {
+    padding: 15px;
+    max-width: 100%;
+    min-height: calc(100vh - 20px);
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+  }
+
+  /* Task Input Mobile Styles */
+  .task-input {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-input textarea {
+    padding: 10px;
+    font-size: 16px; /* Better for mobile input */
+    border-radius: 8px;
+  }
+
+  .task-input button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  /* Task List Mobile Styles */
+  ul {
+    max-height: calc(100vh - 250px);
+    margin: 0;
+    padding-right: 5px;
+  }
+
+  li {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+
+  /* Task Content Mobile Layout */
+  li .task-content {
+    gap: 8px;
+  }
+
+  li .task-text {
+    font-size: 15px;
+    margin: 0 6px;
+  }
+
+  /* Button Group Mobile Styles */
+  li .button-group {
+    gap: 4px;
+  }
+
+  li button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+  }
+
+  /* Action Buttons Mobile */
+  .action-buttons {
+    gap: 8px;
+    flex-direction: row;
+    margin-top: 10px;
+  }
+
+  .action-buttons button {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Modal Mobile Styles */
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .modal h2 {
+    font-size: 1.3em;
+  }
+
+  #editTaskInput {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .modal-buttons {
+    gap: 8px;
+  }
+
+  .modal-buttons button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  /* Checkbox size for mobile */
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+}

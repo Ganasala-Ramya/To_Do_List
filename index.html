@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <h1>My To-Do List</h1>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <h2>Edit Task</h2>
+        <input type="text" id="editTaskInput" placeholder="Edit your task..." />
+        <div class="modal-buttons">
+          <button id="saveEditBtn">Save</button>
+          <button id="cancelEditBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Input -->
+    <div class="task-input">
+      <textarea id="taskInput" placeholder="Enter a new task..." rows="1"></textarea>
+      <button id="addTaskBtn">Add Task</button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button id="deleteSelectedBtn" class="delete-selected-btn">Delete Selected</button>
+      <button id="clearAllBtn" class="clear-btn">Delete All</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
